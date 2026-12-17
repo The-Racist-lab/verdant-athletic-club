@@ -10,12 +10,13 @@
 
 ## Group Members
 
-| # | Student Name | Registration No. | Primary Contribution |
+| # | Student Name | Registration No. | 
 | :-: | :--- | :--- | :--- |
-| 1 | *[Add Member 1 Name]* | *[Add Reg. No.]* | Home & About pages, shared navigation/footer, visual identity (`css/style.css`) |
-| 2 | *[Add Member 2 Name]* | *[Add Reg. No.]* | Programs & Plans page, Membership Table, BMI Calculator & Filter JS |
-| 3 | *[Add Member 3 Name]* | *[Add Reg. No.]* | Schedule/Gallery/FAQ bonus page, Contact page, Form Validation & Report |
-
+| 1 | *M.Mobeen Bajwa* | *2602996* 
+| 2 | *Areeb Ahmed Ammar* | *2602976* 
+| 3 | *Daud Khan * | *2603012* 
+| 3 | *M Basit* | *2602964* 
+| 3 | *Taimoor Ch * | *2602990* 
 ---
 
 ## Website overview
