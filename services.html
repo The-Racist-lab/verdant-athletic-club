@@ -1,430 +1,243 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Verdant Athletic Club's 6 training programs, transparent membership plans table, and interactive BMI training zone calculator.">
-  <title>Programs &amp; Membership Plans | Verdant Athletic Club</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 CSS & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- External Custom Stylesheet -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse six training and recovery programs. Compare Essential, Performance and Founders monthly plans at Verdant in Islamabad.">
+  <title>Programs &amp; memberships | Verdant Athletic Club</title>
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg">
+  <link rel="stylesheet" href="css/vendor/bootstrap-grid.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
 </head>
-<body>
-
-  <!-- Shared Semantic Header & Navigation -->
+<body class="services-page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav id="mainNavbar" class="navbar navbar-expand-lg" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5l8 14L20 5"/>
-              <path d="M9 5l3 5.5L15 5"/>
-            </svg>
-          </span>
-          <span>
-            VERDANT
-            <span class="brand-sub">ATHLETIC CLUB</span>
-          </span>
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
-          <i class="bi bi-list fs-4"></i>
+    <nav class="wrap main-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a>
+      <div id="primaryNavMenu" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" aria-current="page">Programs</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" aria-label="Switch to dark theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
         </button>
-
-        <div class="collapse navbar-collapse" id="primaryNavMenu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="about.html">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="services.html">Programs</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="schedule.html">Schedule</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
-            </li>
-          </ul>
-
-          <div class="nav-actions">
-            <button id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Dark/Light Mode">
-              <i class="bi bi-sun-fill" aria-hidden="true"></i>
-            </button>
-            <a href="contact.html" class="btn btn-verdant btn-verdant-sm">
-              Book Trial <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
+        <a class="action compact" href="services.html#memberships">Join the club <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation"><span></span><span></span></button>
       </div>
     </nav>
+    <div class="scroll-meter" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <!-- Page Header -->
+  <main id="main">
     <section class="page-hero">
-      <div class="container">
-        <ol class="breadcrumb-custom">
-          <li><a href="index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">Programs &amp; Plans</li>
-        </ol>
-        <span class="eyebrow-label">01 / Disciplines &amp; Pricing</span>
-        <h1>Six specialized disciplines. One cohesive performance ecosystem.</h1>
-        <p>
-          Filter our signature training and recovery services below, compare transparent monthly memberships, and calculate your personalized BMI training zone.
-        </p>
-      </div>
-    </section>
-
-    <!-- 6 Programs Grid with Interactive Category Filter -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter programs by category">
-            <button type="button" class="filter-btn program-filter-btn active" data-filter="all">All Programs</button>
-            <button type="button" class="filter-btn program-filter-btn" data-filter="strength">Strength</button>
-            <button type="button" class="filter-btn program-filter-btn" data-filter="conditioning">Conditioning</button>
-            <button type="button" class="filter-btn program-filter-btn" data-filter="recovery">Recovery &amp; Nutrition</button>
-          </div>
-          <span id="programCount" class="mono-text small text-muted-custom">Showing 6 of 6 programs</span>
+      <div class="wrap">
+        <div>
+          <span class="label">Train at Verdant</span>
+          <h1>Programs<span>.</span></h1>
         </div>
-
-        <div class="row g-4">
-          <!-- Program 1 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="strength">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-strength.jpg" alt="Matte-black calibrated barbell plates on smoked oak strength platform">
-                <span class="card-badge-float">Strength</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Strength Architecture</h3>
-                <p>Structured 12-week barbell and hypertrophy cycles focused on squat, hinge, press, and pull proficiency with calibrated steel.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>60 min &bull; Pod of 8</span>
-                  <span class="text-accent">Included in All Tiers</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Program 2 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="conditioning">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-hiit.jpg" alt="Kettlebells, functional rig, and turf conditioning equipment in moody studio">
-                <span class="card-badge-float">Conditioning</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Metabolic HIIT Lab</h3>
-                <p>High-output sled pushes, SkiErg intervals, and kettlebell complexes engineered to boost VO2 max and work capacity.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>45 min &bull; Pod of 12</span>
-                  <span class="text-accent">Performance+</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Program 3 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="recovery">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-mobility.jpg" alt="Minimalist dark charcoal mobility studio with cork mats and wooden stall bars">
-                <span class="card-badge-float">Recovery</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Mobility &amp; Flow Studio</h3>
-                <p>Active joint-range conditioning, spine decompression, and breath-led movement flows designed to offset desk posture.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>50 min &bull; Pod of 10</span>
-                  <span class="text-accent">Included in All Tiers</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Program 4 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="strength">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-personal.jpg" alt="Private 1-on-1 personal training strength session in dark architectural studio">
-                <span class="card-badge-float">1-on-1 Coaching</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>1-on-1 Performance Coaching</h3>
-                <p>Bespoke private training built around your biomechanics, injury history, and travel schedule with dedicated specialist tracking.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>60 min &bull; Private</span>
-                  <span class="text-accent">PKR 4,500 / session</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Program 5 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="recovery">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-recovery.jpg" alt="Dark stone cold plunge tub next to cedar infrared sauna doorway">
-                <span class="card-badge-float">Thermal Suite</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Contrast Recovery Suite</h3>
-                <p>Alternating 8&deg;C cold plunge and 85&deg;C infrared cedar sauna circuits to calm inflammation and deepen restorative sleep.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>40 min &bull; Thermal</span>
-                  <span class="text-accent">Performance+</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Program 6 -->
-          <div class="col-md-6 col-lg-4 program-item" data-category="recovery">
-            <article class="verdant-card">
-              <div class="card-media-wrap">
-                <img src="images/service-nutrition.jpg" alt="Dark marble athletic nutrition bar with emerald green cold-pressed juices">
-                <span class="card-badge-float">Nutrition</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Athletic Nutrition Lab</h3>
-                <p>Quarterly body-composition scans, macro blueprints tailored to Pakistani meals, and post-session botanical recovery blends.</p>
-                <div class="card-meta-row">
-                  <span><i class="bi bi-clock me-1"></i>Monthly Check-In</span>
-                  <span class="text-accent">Founders / Add-On</span>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div class="intro">
+          <p>Lift in a small group, build endurance on the turf or book a quiet session in the recovery suite.</p>
+          <a class="text-link" href="#memberships">Compare memberships <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
         </div>
       </div>
     </section>
-
-    <!-- Membership Plans Comparison Table -->
-    <section class="section-pad section-divider">
-      <div class="container">
-        <div class="row align-items-end mb-4 g-3">
-          <div class="col-lg-8">
-            <span class="eyebrow-label mb-2">02 / Transparent Pricing</span>
-            <h2 class="display-6 mb-2">Membership Tiers</h2>
-            <p class="mb-0">Zero hidden annual fees. Every tier includes complimentary locker linen service and initial movement screening.</p>
+    <section class="wrap listing" aria-label="Training programs">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter programs">
+          <button type="button" class="filter-btn program-filter-btn" data-filter="all" aria-pressed="true">All programs</button>
+          <button type="button" class="filter-btn program-filter-btn" data-filter="strength" aria-pressed="false">Strength</button>
+          <button type="button" class="filter-btn program-filter-btn" data-filter="conditioning" aria-pressed="false">Conditioning</button>
+          <button type="button" class="filter-btn program-filter-btn" data-filter="recovery" aria-pressed="false">Recovery &amp; nutrition</button>
+        </div>
+        <span id="programCount" class="micro" aria-live="polite">6 programs</span>
+      </div>
+      <div class="row g-4">
+        <article class="col-md-6 col-lg-4 program-item" data-category="strength" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-strength.jpg" alt="" >
+            <span class="micro">60 min · 8 people</span>
           </div>
-        </div>
-
-        <div class="verdant-table-wrap table-responsive">
-          <table class="table table-hover verdant-table align-middle">
-            <thead>
-              <tr>
-                <th scope="col">Tier</th>
-                <th scope="col">Monthly Rate</th>
-                <th scope="col">Floor &amp; Classes</th>
-                <th scope="col">Recovery Suite</th>
-                <th scope="col">1-on-1 Coaching</th>
-                <th scope="col" class="text-end">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong>Essential</strong>
-                  <div class="small text-muted-custom">Open floor &amp; mobility focus</div>
-                </td>
-                <td class="mono-text"><strong>PKR 16,500</strong> / mo</td>
-                <td>Full Gym + 2 Mobility Classes/wk</td>
-                <td><span class="badge-neutral">Pay-Per-Visit</span></td>
-                <td>Quarterly Assessment</td>
-                <td class="text-end">
-                  <a href="contact.html" class="btn btn-verdant-outline btn-verdant-sm">Choose</a>
-                </td>
-              </tr>
-
-              <tr class="tier-highlight">
-                <td>
-                  <strong>Performance</strong>
-                  <span class="badge-verdant ms-2">Most Popular</span>
-                  <div class="small text-muted-custom">Complete strength + thermal access</div>
-                </td>
-                <td class="mono-text text-accent"><strong>PKR 24,000</strong> / mo</td>
-                <td>Unlimited Strength, HIIT &amp; Mobility</td>
-                <td><span class="badge-verdant">Unlimited Access</span></td>
-                <td>2 Private Sessions / mo</td>
-                <td class="text-end">
-                  <a href="contact.html" class="btn btn-verdant btn-verdant-sm">Join Now</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <strong>Founders</strong>
-                  <div class="small text-muted-custom">Bespoke coaching &amp; nutrition lab</div>
-                </td>
-                <td class="mono-text"><strong>PKR 39,000</strong> / mo</td>
-                <td>Unlimited Priority Booking</td>
-                <td><span class="badge-verdant">Unlimited + Guest Pass</span></td>
-                <td>6 Private + Nutrition Lab</td>
-                <td class="text-end">
-                  <a href="contact.html" class="btn btn-verdant-outline btn-verdant-sm">Apply</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <div class="program-copy">
+            <h2>Strength training</h2>
+            <p>Squat, hinge, press and pull in small groups. Coaches guide you through a 12-week barbell program.</p>
+            <a href="contact.html?interest=strength" class="text-link" aria-label="Ask about Strength training">All plans <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
+        <article class="col-md-6 col-lg-4 program-item" data-category="conditioning" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-hiit.jpg" alt="" >
+            <span class="micro">45 min · 12 people</span>
+          </div>
+          <div class="program-copy">
+            <h2>Metabolic HIIT</h2>
+            <p>Alternate sled pushes, SkiErg intervals and kettlebell circuits with short rests.</p>
+            <a href="contact.html?interest=hiit" class="text-link" aria-label="Ask about Metabolic HIIT">Performance & up <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
+        <article class="col-md-6 col-lg-4 program-item" data-category="recovery" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-mobility.jpg" alt="" >
+            <span class="micro">50 min · 10 people</span>
+          </div>
+          <div class="program-copy">
+            <h2>Mobility &amp; flow</h2>
+            <p>Work through guided stretches, controlled joint movements and breathing exercises on the mat.</p>
+            <a href="contact.html?interest=mobility" class="text-link" aria-label="Ask about Mobility &amp; flow">All plans <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
+        <article class="col-md-6 col-lg-4 program-item" data-category="strength" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-personal.jpg" alt="" loading="lazy">
+            <span class="micro">60 min · Private</span>
+          </div>
+          <div class="program-copy">
+            <h2>Personal coaching</h2>
+            <p>Work one-on-one with a coach on a plan that fits your experience, goals and weekly schedule.</p>
+            <a href="contact.html?interest=personal" class="text-link" aria-label="Ask about Personal coaching">PKR 4,500 / session <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
+        <article class="col-md-6 col-lg-4 program-item" data-category="recovery" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-recovery.jpg" alt="" loading="lazy">
+            <span class="micro">40 min · Thermal suite</span>
+          </div>
+          <div class="program-copy">
+            <h2>Contrast recovery</h2>
+            <p>Book a private block in the thermal wing with access to the cold plunge, cedar sauna and lounge.</p>
+            <a href="contact.html?interest=recovery" class="text-link" aria-label="Ask about Contrast recovery">Performance & up <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
+        <article class="col-md-6 col-lg-4 program-item" data-category="recovery" data-reveal>
+          <div class="program-picture">
+            <img src="images/service-nutrition.jpg" alt="" loading="lazy">
+            <span class="micro">Monthly check-in</span>
+          </div>
+          <div class="program-copy">
+            <h2>Sports nutrition</h2>
+            <p>Meet with our nutrition coach to plan for training days, family meals and local ingredients.</p>
+            <a href="contact.html?interest=nutrition" class="text-link" aria-label="Ask about Sports nutrition">Founders or add-on <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </article>
       </div>
     </section>
-
-    <!-- Interactive BMI & Training Zone Calculator -->
-    <section id="bmiSection" class="section-pad section-divider">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-5">
-            <span class="eyebrow-label mb-2">03 / Interactive Tool</span>
-            <h2 class="display-6 mb-3">BMI &amp; Training Zone Calculator</h2>
-            <p class="mb-4">
-              Enter your height and weight to compute your Body Mass Index and receive an immediate recommendation for the Verdant training track suited to your current baseline.
-            </p>
-            <div class="d-flex flex-column gap-2 small text-muted-custom">
-              <span><i class="bi bi-shield-check text-accent me-2"></i>Computed instantly in your browser — no data stored.</span>
-              <span><i class="bi bi-activity text-accent me-2"></i>Pair with our in-club InBody scan for full lean-mass breakdown.</span>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <div class="verdant-panel">
-              <form id="bmiForm" novalidate>
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <label for="bmiHeight" class="form-label">Height (cm)</label>
-                    <input type="number" class="form-control verdant-input" id="bmiHeight" placeholder="e.g., 175" min="100" max="250" step="0.5" required>
-                  </div>
-                  <div class="col-sm-6">
-                    <label for="bmiWeight" class="form-label">Weight (kg)</label>
-                    <input type="number" class="form-control verdant-input" id="bmiWeight" placeholder="e.g., 72" min="30" max="250" step="0.5" required>
-                  </div>
-                </div>
-
-                <div id="bmiError" class="alert alert-verdant-error mt-3 d-none" role="alert"></div>
-
-                <div class="mt-4">
-                  <button type="submit" class="btn btn-verdant">
-                    Calculate Training Zone <i class="bi bi-calculator ms-1" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </form>
-
-              <div id="bmiResultBox" class="bmi-result-box d-none" aria-live="polite">
-                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2">
-                  <div>
-                    <span class="mono-text small text-muted-custom text-uppercase">Your BMI Score</span>
-                    <div id="bmiScore" class="bmi-score-big">23.5</div>
-                  </div>
-                  <span id="bmiCategory" class="badge-verdant">Optimal Athletic Zone</span>
-                </div>
-
-                <div class="bmi-meter-track" aria-hidden="true">
-                  <div id="bmiMeterFill" class="bmi-meter-fill"></div>
-                </div>
-                <div class="bmi-scale-labels">
-                  <span>&lt;18.5 Lean</span>
-                  <span>18.5–24.9 Optimal</span>
-                  <span>25–29.9 Power</span>
-                  <span>30+ Foundation</span>
-                </div>
-
-                <p id="bmiRecommendation" class="small mt-3 mb-0"></p>
-              </div>
-            </div>
-          </div>
+    <section class="band block" id="memberships">
+      <div class="wrap">
+        <div class="section-top" data-reveal>
+          <div><span class="label">Monthly plans</span><h2>Memberships<span>.</span></h2></div>
+          <p>Every plan includes a movement assessment and fresh towels. No annual fees.</p>
         </div>
+        <table class="plans">
+          <caption class="sr-only">Monthly club membership comparison</caption>
+          <thead><tr><th>Plan</th><th>Monthly rate</th><th>Classes</th><th>Recovery</th><th>Coaching</th><th><span class="sr-only">Select a plan</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Essential</th>
+              <td><strong>PKR 16,500</strong> / mo</td>
+              <td data-label="Classes">Full gym and 2 mobility classes per week</td>
+              <td data-label="Recovery">Pay per visit</td>
+              <td data-label="Coaching">Quarterly assessment</td>
+              <td><a href="contact.html?interest=essential" class="action compact" aria-label="Choose Essential">Choose <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row">Performance<small>Most popular</small></th>
+              <td><strong>PKR 24,000</strong> / mo</td>
+              <td data-label="Classes">Unlimited strength, HIIT and mobility</td>
+              <td data-label="Recovery">Unlimited access</td>
+              <td data-label="Coaching">2 private sessions per month</td>
+              <td><a href="contact.html?interest=performance" class="action compact red" aria-label="Choose Performance">Choose <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row">Founders</th>
+              <td><strong>PKR 39,000</strong> / mo</td>
+              <td data-label="Classes">Unlimited classes with priority booking</td>
+              <td data-label="Recovery">Unlimited with guest pass</td>
+              <td data-label="Coaching">6 private sessions and nutrition coaching</td>
+              <td><a href="contact.html?interest=founders" class="action compact" aria-label="Choose Founders">Choose <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
+    <section id="bmiSection" class="wrap block halves">
+      <div data-reveal>
+        <span class="label">Member tools</span>
+        <h2>BMI calculator<span>.</span></h2>
+        <p>Calculate body mass index from height and weight. Choose a goal if you’d also like a program suggestion. Your measurements stay in this browser.</p>
+      </div>
+      <form id="bmiForm" class="panel" novalidate>
+        <div class="row g-3">
+          <label class="col-sm-6" for="bmiHeight">Height (cm)
+            <input type="number" id="bmiHeight" placeholder="175" min="100" max="250" step="any" required>
+          </label>
+          <label class="col-sm-6" for="bmiWeight">Weight (kg)
+            <input type="number" id="bmiWeight" placeholder="72" min="30" max="250" step="any" required>
+          </label>
+          <label class="col-12" for="trainingGoal">Training goal (optional)
+            <select id="trainingGoal">
+              <option value="">Choose a goal</option>
+              <option value="strength">Learn barbell lifts</option>
+              <option value="hiit">Build endurance</option>
+              <option value="mobility">Work on mobility</option>
+              <option value="personal">Train with a private coach</option>
+            </select>
+          </label>
+        </div>
+        <div id="bmiError" class="error" role="alert"></div>
+        <button type="submit" class="action">Calculate BMI <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+        <div id="bmiResultBox" aria-live="polite" hidden>
+          <span class="micro">Body mass index</span>
+          <strong id="bmiScore"></strong>
+          <p id="bmiRecommendation"></p>
+          <a id="trainingLink" href="about.html#coaches">Meet a coach</a>
+        </div>
+      </form>
     </section>
   </main>
-
-  <!-- Shared Semantic Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="index.html">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 5l8 14L20 5"/>
-                <path d="M9 5l3 5.5L15 5"/>
-              </svg>
-            </span>
-            <span>
-              VERDANT
-              <span class="brand-sub">ATHLETIC CLUB</span>
-            </span>
-          </a>
-          <p class="small mb-3">
-            An architectural strength, conditioning, and recovery sanctuary designed for focused physical longevity in Islamabad.
-          </p>
-          <div class="d-flex gap-2">
-            <a href="contact.html" class="social-link" aria-label="Verdant Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h3 class="footer-heading">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Club</a></li>
-            <li><a href="services.html">Programs &amp; Plans</a></li>
-            <li><a href="schedule.html">Schedule &amp; FAQ</a></li>
-            <li><a href="contact.html">Contact &amp; Trial</a></li>
-          </ul>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <h3 class="footer-heading">Club Hours</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small">Mon–Fri: 05:30 – 23:00</li>
-            <li class="text-muted-custom small">Saturday: 07:00 – 22:00</li>
-            <li class="text-muted-custom small">Sunday: 08:00 – 20:00</li>
-          </ul>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-          <h3 class="footer-heading">Visit Us</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small"><i class="bi bi-geo-alt text-accent me-2"></i>Plot 14, Street 8, Sector F-7/2, Islamabad</li>
-            <li class="text-muted-custom small"><i class="bi bi-telephone text-accent me-2"></i>+92 51 844 2910</li>
-            <li class="text-muted-custom small"><i class="bi bi-envelope text-accent me-2"></i>concierge@verdantclub.pk</li>
-          </ul>
-        </div>
+  <section class="trial">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="label">One-day guest pass</span>
+        <h2>Try the club.</h2>
+        <p>Take a guided tour, join a class and meet with a coach. Your first day is free.</p>
       </div>
-
-      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-        <span>&copy; <span id="currentYear">2026</span> Verdant Athletic Club. All rights reserved.</span>
-        <span class="mono-text small">CS-181L Semester Project &bull; Air University Islamabad</span>
+      <a href="contact.html?interest=trial" class="action">Book a free trial <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a><p id="timeGreeting">F-7/2, Islamabad</p></div>
+        <div>
+          <h3>Explore</h3>
+          <a href="about.html">About the club</a>
+          <a href="services.html">Programs</a>
+          <a href="services.html#memberships">Memberships</a>
+          <a href="schedule.html">Class schedule</a>
+          <a href="schedule.html#faq">FAQs</a>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <p>Mon – Fri &nbsp; 05:30 – 23:00<br>Saturday &nbsp; 07:00 – 22:00<br>Sunday &nbsp; 08:00 – 20:00</p>
+        </div>
+        <div>
+          <h3>Visit us</h3>
+          <a href="contact.html#location">Sector F-7/2<br>Islamabad, Pakistan</a>
+          <a href="contact.html#contactTitle">Contact the club</a>
+          <p class="demo-note">Fictional club · Student project</p>
+        </div>
+        <button type="button" id="backToTop" class="round" aria-label="Back to top"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+      </div>
+      <div class="colophon">
+        <span>© <span id="currentYear">2026</span> Verdant Athletic Club</span>
+        <span>CS-181L Semester Project · Air University Islamabad</span>
       </div>
     </div>
   </footer>
-
-  <!-- Back-to-Top Floating Action Button -->
-  <button id="backToTop" type="button" aria-label="Scroll back to top" title="Back to top">
-    <i class="bi bi-arrow-up" aria-hidden="true"></i>
-  </button>
-
-  <!-- Bootstrap 5 JS Bundle & External Script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
 </body>
 </html>

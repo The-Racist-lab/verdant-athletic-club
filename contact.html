@@ -1,320 +1,178 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book a complimentary trial pass or contact Verdant Athletic Club in Sector F-7/2, Islamabad. View hours, phone, and location map.">
-  <title>Contact &amp; Book a Trial | Verdant Athletic Club</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 CSS & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- External Custom Stylesheet -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a free first day at Verdant Athletic Club, request a class or ask us about membership. Find our hours and location in F-7/2, Islamabad.">
+  <title>Contact &amp; free trial | Verdant Athletic Club</title>
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg">
+  <link rel="stylesheet" href="css/vendor/bootstrap-grid.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
 </head>
-<body>
-
-  <!-- Shared Semantic Header & Navigation -->
+<body class="contact-page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav id="mainNavbar" class="navbar navbar-expand-lg" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5l8 14L20 5"/>
-              <path d="M9 5l3 5.5L15 5"/>
-            </svg>
-          </span>
-          <span>
-            VERDANT
-            <span class="brand-sub">ATHLETIC CLUB</span>
-          </span>
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
-          <i class="bi bi-list fs-4"></i>
+    <nav class="wrap main-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a>
+      <div id="primaryNavMenu" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Programs</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" aria-label="Switch to dark theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
         </button>
-
-        <div class="collapse navbar-collapse" id="primaryNavMenu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="about.html">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="services.html">Programs</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="schedule.html">Schedule</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
-            </li>
-          </ul>
-
-          <div class="nav-actions">
-            <button id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Dark/Light Mode">
-              <i class="bi bi-sun-fill" aria-hidden="true"></i>
-            </button>
-            <a href="contact.html" class="btn btn-verdant btn-verdant-sm">
-              Book Trial <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
+        <a class="action compact" href="services.html#memberships">Join the club <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation"><span></span><span></span></button>
       </div>
     </nav>
+    <div class="scroll-meter" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <!-- Page Header -->
+  <main id="main">
     <section class="page-hero">
-      <div class="container">
-        <ol class="breadcrumb-custom">
-          <li><a href="index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">Contact &amp; Trial</li>
-        </ol>
-        <span class="eyebrow-label">01 / Concierge &amp; Visits</span>
-        <h1>Reserve your private tour or complimentary day pass.</h1>
-        <p>
-          Complete the form below and our Islamabad concierge team will confirm your movement screen, trial session, or membership inquiry within 2 business hours.
-        </p>
+      <div class="wrap">
+        <div>
+          <span class="label">Contact Verdant</span>
+          <h1>Come visit<span>.</span></h1>
+        </div>
+        <div class="intro">
+          <p>Your first day includes a guided tour, one group class and 20 minutes with a coach.</p>
+          <a href="#location" class="text-link">Find us <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </div>
       </div>
     </section>
-
-    <!-- Contact Form & Club Info Grid -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="row g-5">
-          <!-- Validated Inquiry & Booking Form -->
-          <div class="col-lg-7">
-            <div class="verdant-panel">
-              <span class="eyebrow-label mb-2">Direct Request</span>
-              <h2 class="h3 mb-4">Book a Free Trial or Send an Inquiry</h2>
-
-              <form id="contactForm" novalidate>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="fullName" class="form-label">Full Name *</label>
-                    <input type="text" class="form-control verdant-input" id="fullName" name="fullName" placeholder="e.g., Bilal Ahmed" required>
-                    <div id="fullNameError" class="invalid-feedback"></div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label for="email" class="form-label">Email Address *</label>
-                    <input type="email" class="form-control verdant-input" id="email" name="email" placeholder="e.g., bilal@example.com" required>
-                    <div id="emailError" class="invalid-feedback"></div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label for="phone" class="form-label">Phone Number *</label>
-                    <input type="tel" class="form-control verdant-input" id="phone" name="phone" placeholder="e.g., +92 300 5551234" required>
-                    <div id="phoneError" class="invalid-feedback"></div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label for="visitDate" class="form-label">Preferred Visit Date</label>
-                    <input type="date" class="form-control verdant-input" id="visitDate" name="visitDate">
-                  </div>
-
-                  <div class="col-12">
-                    <label for="subject" class="form-label">Program / Inquiry Topic *</label>
-                    <select class="form-select verdant-select" id="subject" name="subject" required>
-                      <option value="">Select an option...</option>
-                      <option value="Complimentary 1-Day Trial Pass">Complimentary 1-Day Trial Pass</option>
-                      <option value="Membership Inquiry (Essential / Performance / Founders)">Membership Inquiry (Essential / Performance / Founders)</option>
-                      <option value="1-on-1 Performance Coaching">1-on-1 Performance Coaching</option>
-                      <option value="Contrast Recovery Suite">Contrast Recovery Suite</option>
-                      <option value="Corporate Wellness Partnership">Corporate Wellness Partnership</option>
-                    </select>
-                    <div id="subjectError" class="invalid-feedback"></div>
-                  </div>
-
-                  <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                      <label for="message" class="form-label mb-0">Message &amp; Training Goals *</label>
-                      <span id="charCount" class="char-counter">0 / 300 characters (min 10)</span>
-                    </div>
-                    <textarea class="form-control verdant-input" id="message" name="message" rows="4" maxlength="300" placeholder="Tell us about your fitness goals, preferred time of day, or questions..." required></textarea>
-                    <div id="messageError" class="invalid-feedback"></div>
-                  </div>
-                </div>
-
-                <div id="formFeedback" class="d-none" role="alert" aria-live="polite"></div>
-
-                <div class="mt-4">
-                  <button type="submit" class="btn btn-verdant">
-                    Submit Request <i class="bi bi-send ms-1" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </form>
+    <section class="wrap contact-grid listing">
+      <div>
+        <h2 id="contactTitle">Get in touch</h2>
+        <form id="contactForm" novalidate aria-labelledby="contactTitle">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Your name" required aria-describedby="fullNameError">
+              <span class="error" id="fullNameError"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailError">
+              <span class="error" id="emailError"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+92 3XX XXXXXXX" required aria-describedby="phoneError">
+              <span class="error" id="phoneError"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="visitDate">Preferred visit date <small>(optional)</small></label>
+              <input type="date" id="visitDate" name="visitDate" autocomplete="off" aria-describedby="visitDateError">
+              <span class="error" id="visitDateError"></span>
+            </div>
+            <div class="col-12">
+              <label for="subject">What are you interested in?</label>
+              <select id="subject" name="subject" required aria-describedby="subjectError">
+                <option value="">Choose a topic</option>
+                <option value="trial">Complimentary one-day trial</option>
+                <option value="essential">Essential membership</option>
+                <option value="performance">Performance membership</option>
+                <option value="founders">Founders membership</option>
+                <option value="class">Group class</option>
+                <option value="strength">Strength training</option>
+                <option value="hiit">Metabolic HIIT</option>
+                <option value="mobility">Mobility &amp; flow</option>
+                <option value="personal">Personal coaching</option>
+                <option value="recovery">Contrast recovery</option>
+                <option value="nutrition">Sports nutrition</option>
+                <option value="corporate">Corporate wellness</option>
+                <option value="other">General inquiry</option>
+              </select>
+              <span id="subjectError" class="error"></span>
+            </div>
+            <div class="col-12" id="sessionField" hidden>
+              <label for="session">Preferred class</label>
+              <select id="session" name="session">
+              <option value="0">Monday · 06:30 · Barbell Foundations</option>
+              <option value="1">Monday · 18:30 · Turf Engine HIIT</option>
+              <option value="2">Tuesday · 08:00 · Spine &amp; Hip Mobility</option>
+              <option value="3">Tuesday · 19:00 · Upper Hypertrophy Pod</option>
+              <option value="4">Wednesday · 07:00 · Kettlebell Conditioning</option>
+              <option value="5">Wednesday · 17:30 · Guided Contrast Thermal</option>
+              <option value="6">Thursday · 18:00 · Lower Strength Cycle</option>
+              <option value="7">Friday · 19:00 · Friday Metabolic Circuit</option>
+              <option value="8">Saturday · 09:30 · Athletic Full-Body Pod</option>
+              <option value="9">Sunday · 10:30 · Sunday Reset &amp; Breathwork</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="counter-line">
+                <label for="message">Message</label>
+                <small id="charCount">0 / 300</small>
+              </div>
+              <textarea id="message" name="message" rows="4" minlength="10" maxlength="300" required placeholder="Tell us what you’d like to try or ask us a question." aria-describedby="messageError charCount"></textarea>
+              <span class="error" id="messageError"></span>
             </div>
           </div>
-
-          <!-- Club Address, Contact Details & Opening Hours -->
-          <div class="col-lg-5">
-            <div class="d-flex flex-column gap-4 h-100">
-              <article class="verdant-panel">
-                <span class="eyebrow-label mb-2">Club Details</span>
-                <h2 class="h4 mb-4">Sector F-7/2 Pavilion</h2>
-
-                <div class="d-flex align-items-start gap-3 mb-3">
-                  <div class="icon-box"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
-                  <div>
-                    <strong class="d-block">Address</strong>
-                    <span class="small text-muted-custom">Plot 14, Street 8, Sector F-7/2, Islamabad 44000, Pakistan</span>
-                  </div>
-                </div>
-
-                <div class="d-flex align-items-start gap-3 mb-3">
-                  <div class="icon-box"><i class="bi bi-telephone" aria-hidden="true"></i></div>
-                  <div>
-                    <strong class="d-block">Concierge Desk</strong>
-                    <span class="small text-muted-custom">+92 51 844 2910 &bull; +92 300 019 4820</span>
-                  </div>
-                </div>
-
-                <div class="d-flex align-items-start gap-3">
-                  <div class="icon-box"><i class="bi bi-envelope" aria-hidden="true"></i></div>
-                  <div>
-                    <strong class="d-block">Email</strong>
-                    <span class="small text-muted-custom">concierge@verdantclub.pk</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="verdant-panel flex-grow-1">
-                <span class="eyebrow-label mb-2">Operating Schedule</span>
-                <h2 class="h4 mb-3">Opening Hours</h2>
-                <ul class="hours-list">
-                  <li>
-                    <span>Monday – Friday</span>
-                    <span class="mono-text text-accent">05:30 – 23:00</span>
-                  </li>
-                  <li>
-                    <span>Saturday</span>
-                    <span class="mono-text text-accent">07:00 – 22:00</span>
-                  </li>
-                  <li>
-                    <span>Sunday</span>
-                    <span class="mono-text text-accent">08:00 – 20:00</span>
-                  </li>
-                  <li>
-                    <span>Women-Only Pod Hours</span>
-                    <span class="mono-text">Mon–Fri 09:30 – 12:00</span>
-                  </li>
-                </ul>
-              </article>
-            </div>
-          </div>
-        </div>
+          <button type="submit" class="action red">Review request <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+          <small class="demo-note">Project demo. Your details stay on this page.</small>
+          <div id="formFeedback" role="status" tabindex="-1" hidden></div>
+        </form>
       </div>
-    </section>
-
-    <!-- Embedded Google Map (Bonus Feature) -->
-    <section class="section-pad section-divider">
-      <div class="container">
-        <div class="row align-items-end mb-4 g-3">
-          <div class="col-lg-8">
-            <span class="eyebrow-label mb-2">02 / Location Map</span>
-            <h2 class="h2 mb-1">Find Us Beneath the Margalla Foothills</h2>
-            <p class="mb-0">5 minutes from Jinnah Super Market with private shaded member parking on-site.</p>
-          </div>
+      <aside id="location">
+        <img src="images/about-architecture.jpg" alt="Entrance to Verdant Athletic Club">
+        <div>
+          <span class="label">F-7/2 Pavilion</span>
+          <p>Sector F-7/2<br>Islamabad, Pakistan</p>
+          <a href="contact.html#contactTitle">Contact the club</a>
+          <p class="demo-note">Fictional club · Student project</p>
+          <h3>Opening hours</h3>
+          <dl>
+            <dt>Monday – Friday</dt><dd>05:30 – 23:00</dd>
+            <dt>Saturday</dt><dd>07:00 – 22:00</dd>
+            <dt>Sunday</dt><dd>08:00 – 20:00</dd>
+            <dt>Women-only groups<br>Monday – Friday</dt><dd>09:30 – 12:00</dd>
+          </dl>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=F-7%2F2%20Islamabad%20Pakistan" target="_blank" rel="noopener">Open area map <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
         </div>
-
-        <div class="map-frame-wrap">
-          <iframe
-            class="map-iframe"
-            title="Verdant Athletic Club Islamabad location map"
-            src="https://www.google.com/maps?q=F-7%20Markaz%20Islamabad%20Pakistan&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
+      </aside>
     </section>
+    <div class="wrap map">
+      <button type="button" class="action" id="showMap">Load Google map <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+      <iframe title="F-7/2, Islamabad area map" data-src="https://www.google.com/maps?q=F-7%2F2%20Islamabad%20Pakistan&amp;z=15&amp;output=embed" referrerpolicy="no-referrer" hidden></iframe>
+    </div>
   </main>
-
-  <!-- Shared Semantic Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="index.html">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 5l8 14L20 5"/>
-                <path d="M9 5l3 5.5L15 5"/>
-              </svg>
-            </span>
-            <span>
-              VERDANT
-              <span class="brand-sub">ATHLETIC CLUB</span>
-            </span>
-          </a>
-          <p class="small mb-3">
-            An architectural strength, conditioning, and recovery sanctuary designed for focused physical longevity in Islamabad.
-          </p>
-          <div class="d-flex gap-2">
-            <a href="contact.html" class="social-link" aria-label="Verdant Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a><p id="timeGreeting">F-7/2, Islamabad</p></div>
+        <div>
+          <h3>Explore</h3>
+          <a href="about.html">About the club</a>
+          <a href="services.html">Programs</a>
+          <a href="services.html#memberships">Memberships</a>
+          <a href="schedule.html">Class schedule</a>
+          <a href="schedule.html#faq">FAQs</a>
         </div>
-
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h3 class="footer-heading">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Club</a></li>
-            <li><a href="services.html">Programs &amp; Plans</a></li>
-            <li><a href="schedule.html">Schedule &amp; FAQ</a></li>
-            <li><a href="contact.html">Contact &amp; Trial</a></li>
-          </ul>
+        <div>
+          <h3>Hours</h3>
+          <p>Mon – Fri &nbsp; 05:30 – 23:00<br>Saturday &nbsp; 07:00 – 22:00<br>Sunday &nbsp; 08:00 – 20:00</p>
         </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <h3 class="footer-heading">Club Hours</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small">Mon–Fri: 05:30 – 23:00</li>
-            <li class="text-muted-custom small">Saturday: 07:00 – 22:00</li>
-            <li class="text-muted-custom small">Sunday: 08:00 – 20:00</li>
-          </ul>
+        <div>
+          <h3>Visit us</h3>
+          <a href="contact.html#location">Sector F-7/2<br>Islamabad, Pakistan</a>
+          <a href="contact.html#contactTitle">Contact the club</a>
+          <p class="demo-note">Fictional club · Student project</p>
         </div>
-
-        <div class="col-md-4 col-lg-3">
-          <h3 class="footer-heading">Visit Us</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small"><i class="bi bi-geo-alt text-accent me-2"></i>Plot 14, Street 8, Sector F-7/2, Islamabad</li>
-            <li class="text-muted-custom small"><i class="bi bi-telephone text-accent me-2"></i>+92 51 844 2910</li>
-            <li class="text-muted-custom small"><i class="bi bi-envelope text-accent me-2"></i>concierge@verdantclub.pk</li>
-          </ul>
-        </div>
+        <button type="button" id="backToTop" class="round" aria-label="Back to top"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
       </div>
-
-      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-        <span>&copy; <span id="currentYear">2026</span> Verdant Athletic Club. All rights reserved.</span>
-        <span class="mono-text small">CS-181L Semester Project &bull; Air University Islamabad</span>
+      <div class="colophon">
+        <span>© <span id="currentYear">2026</span> Verdant Athletic Club</span>
+        <span>CS-181L Semester Project · Air University Islamabad</span>
       </div>
     </div>
   </footer>
-
-  <!-- Back-to-Top Floating Action Button -->
-  <button id="backToTop" type="button" aria-label="Scroll back to top" title="Back to top">
-    <i class="bi bi-arrow-up" aria-hidden="true"></i>
-  </button>
-
-  <!-- Bootstrap 5 JS Bundle & External Script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
 </body>
 </html>

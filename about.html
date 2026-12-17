@@ -1,436 +1,182 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about Verdant Athletic Club's architectural story, mission, values, and certified coaching specialists in Islamabad.">
-  <title>About Us | Verdant Athletic Club</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 CSS & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- External Custom Stylesheet -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Verdant Athletic Club, our Islamabad training spaces and the coaches behind our strength, conditioning, mobility and nutrition programs.">
+  <title>About the club | Verdant Athletic Club</title>
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg">
+  <link rel="stylesheet" href="css/vendor/bootstrap-grid.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
 </head>
-<body>
-
-  <!-- Shared Semantic Header & Navigation -->
+<body class="about-page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav id="mainNavbar" class="navbar navbar-expand-lg" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5l8 14L20 5"/>
-              <path d="M9 5l3 5.5L15 5"/>
-            </svg>
-          </span>
-          <span>
-            VERDANT
-            <span class="brand-sub">ATHLETIC CLUB</span>
-          </span>
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
-          <i class="bi bi-list fs-4"></i>
+    <nav class="wrap main-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a>
+      <div id="primaryNavMenu" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="services.html">Programs</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" aria-label="Switch to dark theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
         </button>
-
-        <div class="collapse navbar-collapse" id="primaryNavMenu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="about.html">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="services.html">Programs</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="schedule.html">Schedule</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
-            </li>
-          </ul>
-
-          <div class="nav-actions">
-            <button id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Dark/Light Mode">
-              <i class="bi bi-sun-fill" aria-hidden="true"></i>
-            </button>
-            <a href="contact.html" class="btn btn-verdant btn-verdant-sm">
-              Book Trial <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
+        <a class="action compact" href="services.html#memberships">Join the club <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation"><span></span><span></span></button>
       </div>
     </nav>
+    <div class="scroll-meter" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <!-- Page Header -->
+  <main id="main">
     <section class="page-hero">
-      <div class="container">
-        <ol class="breadcrumb-custom">
-          <li><a href="index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">About Verdant</li>
-        </ol>
-        <span class="eyebrow-label">01 / Our Story &amp; Ethos</span>
-        <h1>Designed like a sanctuary. Engineered for human output.</h1>
-        <p>
-          Founded in 2021 beneath the Margalla foothills, Verdant Athletic Club reimagines what a training space feels like — trading harsh fluorescent noise for quiet precision, evidence-based coaching, and deliberate recovery.
-        </p>
-      </div>
-    </section>
-
-    <!-- Club History & Architecture -->
-    <section class="section-pad">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <div class="arch-image-frame">
-              <img src="images/about-architecture.jpg" alt="Modern dark concrete and glass architectural facade of Verdant Athletic Club at dusk">
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <span class="eyebrow-label mb-2">Founded in Islamabad</span>
-            <h2 class="h2 mb-3">Why we built a quieter kind of athletic club.</h2>
-            <p>
-              Most gyms optimize for crowded square footage and gimmicks. Our founders — a strength physiologist and an interior architect — started Verdant with a single hypothesis: when the training environment respects focus, lighting, air quality, and coaching ratios, athletes stay consistent for decades rather than weeks.
-            </p>
-            <p class="mb-4">
-              Every detail inside our Sector F-7 pavilion serves performance: board-formed concrete dampens echo, calibrated steel ensures consistent progression, and our thermal recovery wing sits steps away from the lifting floor.
-            </p>
-
-            <div class="row g-3">
-              <div class="col-6">
-                <div class="verdant-panel p-3">
-                  <div class="metric-value text-accent">2021</div>
-                  <div class="metric-label">Year Established</div>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="verdant-panel p-3">
-                  <div class="metric-value text-accent">350</div>
-                  <div class="metric-label">Capped Membership</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="wrap">
+        <div>
+          <span class="label">Our story</span>
+          <h1>The club<span>.</span></h1>
+        </div>
+        <div class="intro">
+          <p>Verdant opened in 2021 in the foothills of the Margallas. We built a quieter place to train in the middle of Islamabad.</p>
+          <a href="#coaches" class="text-link">Meet the coaches <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
         </div>
       </div>
     </section>
-
-    <!-- Mission, Vision & Core Values -->
-    <section class="section-pad section-divider">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-6">
-            <div class="row g-4 h-100">
-              <div class="col-12">
-                <article class="verdant-panel h-100">
-                  <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="icon-box"><i class="bi bi-compass" aria-hidden="true"></i></div>
-                    <h2 class="h4 mb-0">Our Mission</h2>
-                  </div>
-                  <p class="mb-0">
-                    To elevate everyday longevity and athletic performance through structured coaching, calibrated strength environments, and science-backed recovery — accessible to both first-time lifters and competitive athletes.
-                  </p>
-                </article>
-              </div>
-              <div class="col-12">
-                <article class="verdant-panel h-100">
-                  <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="icon-box"><i class="bi bi-eye" aria-hidden="true"></i></div>
-                    <h2 class="h4 mb-0">Our Vision</h2>
-                  </div>
-                  <p class="mb-0">
-                    To set Pakistan&rsquo;s benchmark for design-forward performance clubs where architectural serenity, measurable physiology, and welcoming community coexist seamlessly.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="verdant-panel h-100">
-              <span class="eyebrow-label mb-2">Core Principles</span>
-              <h2 class="h3 mb-4">Four standards we never compromise.</h2>
-              <ul class="values-list">
-                <li>
-                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                  <div>
-                    <strong class="d-block">Technique Before Load</strong>
-                    <span class="small text-muted-custom">Every program prioritizes joint mechanics and clean movement quality over ego lifting.</span>
-                  </div>
-                </li>
-                <li>
-                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                  <div>
-                    <strong class="d-block">Intentional Capacity</strong>
-                    <span class="small text-muted-custom">We cap total memberships so you never wait on a squat rack, turf lane, or sauna.</span>
-                  </div>
-                </li>
-                <li>
-                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                  <div>
-                    <strong class="d-block">Recovery Is Training</strong>
-                    <span class="small text-muted-custom">Thermal contrast, mobility, and nutrition are woven directly into every training cycle.</span>
-                  </div>
-                </li>
-                <li>
-                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                  <div>
-                    <strong class="d-block">Data-Informed Progression</strong>
-                    <span class="small text-muted-custom">Quarterly strength, mobility, and body-composition check-ins keep your path transparent.</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+    <figure class="wrap wide-photo">
+      <img src="images/about-architecture.jpg" alt="The concrete and glass facade of Verdant Athletic Club at dusk">
+      <figcaption class="micro">F-7/2 · Islamabad</figcaption>
+    </figure>
+    <section class="wrap block halves">
+      <div data-reveal>
+        <span class="label">How we train</span>
+        <h2>Room to focus<span>.</span></h2>
+        <p>Our founders, a strength physiologist and an architect, shared a goal. They wanted first-time lifters and competitive athletes to feel equally at home on the same floor.</p>
+        <p>Our mission is to make regular training easier to sustain. We keep groups small, put the recovery wing close to the racks and give every member time with a coach.</p>
       </div>
+      <ol class="principles" data-reveal>
+        <li><h3>Technique first</h3><p>Learn each movement before adding weight.</p></li>
+        <li><h3>Space to train</h3><p>We cap membership at 350 to keep equipment and coaching accessible.</p></li>
+        <li><h3>Time to recover</h3><p>Coaches plan mobility and recovery alongside strength work.</p></li>
+        <li><h3>Regular check-ins</h3><p>Review progress and adjust your goals with a coach each quarter.</p></li>
+      </ol>
     </section>
-
-    <!-- Coaching Specialists Grid (with Bootstrap Modal Trigger) -->
-    <section class="section-pad section-divider">
-      <div class="container">
-        <div class="row align-items-end mb-5 g-3">
-          <div class="col-lg-8">
-            <span class="eyebrow-label mb-2">02 / Leadership &amp; Coaching</span>
-            <h2 class="display-6 mb-2">Meet our performance specialists.</h2>
-            <p class="mb-0">Select any specialist below to inspect their credentials, coaching philosophy, and floor hours.</p>
-          </div>
+    <section class="block band" id="coaches">
+      <div class="wrap">
+        <div class="section-top" data-reveal>
+          <div><span class="label">On the floor</span><h2>Meet the coaches<span>.</span></h2></div>
+          <a href="schedule.html" class="text-link">Class schedule <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
         </div>
-
         <div class="row g-4">
-          <div class="col-sm-6 col-lg-3">
-            <article class="verdant-card">
-              <div class="card-media-wrap portrait-frame">
-                <img src="images/trainer-zain.jpg" alt="Portrait of Coach Zain Malik, Head of Strength Architecture">
-                <span class="card-badge-float">Strength</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Zain Malik</h3>
-                <p class="small mb-3">Head of Strength Architecture &bull; CSCS</p>
-                <button
-                  type="button"
-                  class="btn btn-verdant-outline btn-verdant-sm mt-auto trainer-profile-btn"
-                  data-bs-toggle="modal"
-                  data-bs-target="#trainerModal"
-                  data-name="Zain Malik"
-                  data-role="Head of Strength Architecture"
-                  data-img="images/trainer-zain.jpg"
-                  data-cert="NSCA-CSCS, USAW Level 2, B.Sc. Exercise Physiology"
-                  data-hours="Mon–Fri: 06:00 – 14:00 | Sat: 08:00 – 13:00"
-                  data-bio="With 11 years coaching collegiate lifters and busy executives, Zain designs structured 12-week strength blocks emphasizing barbell mastery, tendon resilience, and sustainable progressive overload."
-                >
-                  View Profile <i class="bi bi-person-lines-fill ms-1" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
+          <div class="col-sm-6 col-lg-3" data-reveal>
+            <button type="button" class="trainer-profile-btn" aria-haspopup="dialog"
+              data-name="Strength Coach"
+              data-role="Head of Strength Architecture"
+              data-cert="NSCA-CSCS, USAW Level 2, B.Sc. Exercise Physiology"
+              data-hours="Mon–Fri: 06:00 – 14:00 | Sat: 08:00 – 13:00"
+              data-bio="Work on your lifts in a structured 12-week strength block, with technique checks and gradual increases in training load.">
+              <span class="portrait"><img src="images/trainer-zain.jpg" alt="" loading="lazy"></span>
+              <span class="person">Strength Coach <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+              <span>Barbell technique</span>
+            </button>
           </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <article class="verdant-card">
-              <div class="card-media-wrap portrait-frame">
-                <img src="images/trainer-ayesha.jpg" alt="Portrait of Coach Ayesha Qureshi, Conditioning Lab Director">
-                <span class="card-badge-float">HIIT Lab</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Ayesha Qureshi</h3>
-                <p class="small mb-3">Conditioning Lab Director &bull; NASM-PES</p>
-                <button
-                  type="button"
-                  class="btn btn-verdant-outline btn-verdant-sm mt-auto trainer-profile-btn"
-                  data-bs-toggle="modal"
-                  data-bs-target="#trainerModal"
-                  data-name="Ayesha Qureshi"
-                  data-role="Conditioning Lab Director"
-                  data-img="images/trainer-ayesha.jpg"
-                  data-cert="NASM Performance Enhancement Specialist, EXOS Phase 2"
-                  data-hours="Mon–Fri: 15:00 – 22:00 | Sun: 09:00 – 14:00"
-                  data-bio="Former national track athlete Ayesha leads Verdant's metabolic conditioning and sprint-turf programming. Her sessions pair energetic pacing with disciplined aerobic-zone monitoring."
-                >
-                  View Profile <i class="bi bi-person-lines-fill ms-1" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
+          <div class="col-sm-6 col-lg-3" data-reveal>
+            <button type="button" class="trainer-profile-btn" aria-haspopup="dialog"
+              data-name="Conditioning Coach"
+              data-role="Conditioning Lab Director"
+              data-cert="NASM Performance Enhancement Specialist, EXOS Phase 2"
+              data-hours="Mon–Fri: 15:00 – 22:00 | Sun: 09:00 – 14:00"
+              data-bio="Build speed and endurance through short turf sprints, paced intervals and recovery work.">
+              <span class="portrait"><img src="images/trainer-ayesha.jpg" alt="" loading="lazy"></span>
+              <span class="person">Conditioning Coach <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+              <span>Speed &amp; endurance</span>
+            </button>
           </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <article class="verdant-card">
-              <div class="card-media-wrap portrait-frame">
-                <img src="images/trainer-hamza.jpg" alt="Portrait of Coach Hamza Tariq, Mobility and Recovery Lead">
-                <span class="card-badge-float">Recovery</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Hamza Tariq</h3>
-                <p class="small mb-3">Mobility &amp; Recovery Lead &bull; FRCms</p>
-                <button
-                  type="button"
-                  class="btn btn-verdant-outline btn-verdant-sm mt-auto trainer-profile-btn"
-                  data-bs-toggle="modal"
-                  data-bs-target="#trainerModal"
-                  data-name="Hamza Tariq"
-                  data-role="Mobility &amp; Recovery Lead"
-                  data-img="images/trainer-hamza.jpg"
-                  data-cert="Functional Range Conditioning (FRCms), Doctor of Physical Therapy"
-                  data-hours="Tue–Sat: 10:00 – 19:00"
-                  data-bio="Combining clinical physiotherapy with athletic movement restoration, Hamza directs our Mobility &amp; Flow curriculum and contrast-therapy protocols to resolve joint stiffness and accelerate recovery."
-                >
-                  View Profile <i class="bi bi-person-lines-fill ms-1" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
+          <div class="col-sm-6 col-lg-3" data-reveal>
+            <button type="button" class="trainer-profile-btn" aria-haspopup="dialog"
+              data-name="Mobility Coach"
+              data-role="Mobility &amp; Recovery Lead"
+              data-cert="Functional Range Conditioning (FRCms), Doctor of Physical Therapy"
+              data-hours="Tue–Sat: 10:00 – 19:00"
+              data-bio="Explore guided movement drills that improve range of motion and support recovery between training days.">
+              <span class="portrait"><img src="images/trainer-hamza.jpg" alt="" loading="lazy"></span>
+              <span class="person">Mobility Coach <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+              <span>Mobility &amp; recovery</span>
+            </button>
           </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <article class="verdant-card">
-              <div class="card-media-wrap portrait-frame">
-                <img src="images/trainer-sana.jpg" alt="Portrait of Coach Sana Farooq, Performance Nutrition Specialist">
-                <span class="card-badge-float">Nutrition</span>
-              </div>
-              <div class="verdant-card-body">
-                <h3>Sana Farooq</h3>
-                <p class="small mb-3">Sports Nutrition Specialist &bull; ISSN-SNS</p>
-                <button
-                  type="button"
-                  class="btn btn-verdant-outline btn-verdant-sm mt-auto trainer-profile-btn"
-                  data-bs-toggle="modal"
-                  data-bs-target="#trainerModal"
-                  data-name="Sana Farooq"
-                  data-role="Sports Nutrition &amp; Body Composition Lead"
-                  data-img="images/trainer-sana.jpg"
-                  data-cert="ISSN Sports Nutritionist, Precision Nutrition Level 2"
-                  data-hours="Mon, Wed, Fri: 11:00 – 20:00 | Sat: 10:00 – 16:00"
-                  data-bio="Sana crafts realistic, locally grounded nutrition frameworks tailored around Pakistani cuisine and demanding work schedules — supporting fat loss, muscle gain, and sustained daily energy."
-                >
-                  View Profile <i class="bi bi-person-lines-fill ms-1" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
+          <div class="col-sm-6 col-lg-3" data-reveal>
+            <button type="button" class="trainer-profile-btn" aria-haspopup="dialog"
+              data-name="Nutrition Coach"
+              data-role="Sports Nutrition &amp; Body Composition Lead"
+              data-cert="ISSN Sports Nutritionist, Precision Nutrition Level 2"
+              data-hours="Mon, Wed, Fri: 11:00 – 20:00 | Sat: 10:00 – 16:00"
+              data-bio="Plan meals around training, local ingredients and the demands of a busy week.">
+              <span class="portrait"><img src="images/trainer-sana.jpg" alt="" loading="lazy"></span>
+              <span class="person">Nutrition Coach <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+              <span>Sports nutrition</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
+    <dialog id="trainerModal" aria-labelledby="trainerModalName">
+      <button class="close round" type="button" aria-label="Close coach profile"></button>
+      <img id="trainerModalImg" alt="">
+      <div class="dialog-copy">
+        <span id="trainerModalRole" class="micro"></span>
+        <h2 id="trainerModalName"></h2>
+        <p id="trainerModalBio"></p>
+        <h3>Certifications</h3>
+        <p id="trainerModalCert"></p>
+        <h3>Coaching hours</h3>
+        <p id="trainerModalHours"></p>
+        <a id="trainerInquiry" href="contact.html?interest=personal" class="action">Book a session <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+      </div>
+    </dialog>
   </main>
-
-  <!-- Reusable Bootstrap Modal for Coach Details -->
-  <div class="modal fade verdant-modal" id="trainerModal" tabindex="-1" aria-labelledby="trainerModalName" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <span id="trainerModalRole" class="eyebrow-label d-block">Specialist</span>
-            <h2 id="trainerModalName" class="modal-title h4 mt-1">Coach Name</h2>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close coach profile"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row g-4 align-items-center">
-            <div class="col-md-5">
-              <img id="trainerModalImg" src="images/trainer-zain.jpg" alt="Coach portrait" class="trainer-modal-img">
-            </div>
-            <div class="col-md-7">
-              <p id="trainerModalBio" class="mb-3"></p>
-              <div class="mb-2 small">
-                <strong class="d-block text-accent mono-text text-uppercase">Certifications</strong>
-                <span id="trainerModalCert"></span>
-              </div>
-              <div class="mb-4 small">
-                <strong class="d-block text-accent mono-text text-uppercase">Coaching Hours</strong>
-                <span id="trainerModalHours"></span>
-              </div>
-              <a href="contact.html" class="btn btn-verdant btn-verdant-sm">
-                Book Session With Coach <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+  <section class="trial">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="label">One-day guest pass</span>
+        <h2>Try the club.</h2>
+        <p>Take a guided tour, join a class and meet with a coach. Your first day is free.</p>
       </div>
+      <a href="contact.html?interest=trial" class="action">Book a free trial <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
     </div>
-  </div>
-
-  <!-- Shared Semantic Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="index.html">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 5l8 14L20 5"/>
-                <path d="M9 5l3 5.5L15 5"/>
-              </svg>
-            </span>
-            <span>
-              VERDANT
-              <span class="brand-sub">ATHLETIC CLUB</span>
-            </span>
-          </a>
-          <p class="small mb-3">
-            An architectural strength, conditioning, and recovery sanctuary designed for focused physical longevity in Islamabad.
-          </p>
-          <div class="d-flex gap-2">
-            <a href="contact.html" class="social-link" aria-label="Verdant Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="contact.html" class="social-link" aria-label="Verdant LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
+  </section>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Verdant Athletic Club home"><svg viewBox="0 0 54 40" fill="currentColor" aria-hidden="true" class="mark"><path d="M0 2h12l10 20L34 2h12L25 38H18Z"/><path d="M17 2h12l-6.7 11.4ZM49 2h5L33 38h-5Z"/></svg><span>Verdant<small>Athletic Club</small></span></a><p id="timeGreeting">F-7/2, Islamabad</p></div>
+        <div>
+          <h3>Explore</h3>
+          <a href="about.html">About the club</a>
+          <a href="services.html">Programs</a>
+          <a href="services.html#memberships">Memberships</a>
+          <a href="schedule.html">Class schedule</a>
+          <a href="schedule.html#faq">FAQs</a>
         </div>
-
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h3 class="footer-heading">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Club</a></li>
-            <li><a href="services.html">Programs &amp; Plans</a></li>
-            <li><a href="schedule.html">Schedule &amp; FAQ</a></li>
-            <li><a href="contact.html">Contact &amp; Trial</a></li>
-          </ul>
+        <div>
+          <h3>Hours</h3>
+          <p>Mon – Fri &nbsp; 05:30 – 23:00<br>Saturday &nbsp; 07:00 – 22:00<br>Sunday &nbsp; 08:00 – 20:00</p>
         </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <h3 class="footer-heading">Club Hours</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small">Mon–Fri: 05:30 – 23:00</li>
-            <li class="text-muted-custom small">Saturday: 07:00 – 22:00</li>
-            <li class="text-muted-custom small">Sunday: 08:00 – 20:00</li>
-          </ul>
+        <div>
+          <h3>Visit us</h3>
+          <a href="contact.html#location">Sector F-7/2<br>Islamabad, Pakistan</a>
+          <a href="contact.html#contactTitle">Contact the club</a>
+          <p class="demo-note">Fictional club · Student project</p>
         </div>
-
-        <div class="col-md-4 col-lg-3">
-          <h3 class="footer-heading">Visit Us</h3>
-          <ul class="footer-links">
-            <li class="text-muted-custom small"><i class="bi bi-geo-alt text-accent me-2"></i>Plot 14, Street 8, Sector F-7/2, Islamabad</li>
-            <li class="text-muted-custom small"><i class="bi bi-telephone text-accent me-2"></i>+92 51 844 2910</li>
-            <li class="text-muted-custom small"><i class="bi bi-envelope text-accent me-2"></i>concierge@verdantclub.pk</li>
-          </ul>
-        </div>
+        <button type="button" id="backToTop" class="round" aria-label="Back to top"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
       </div>
-
-      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-        <span>&copy; <span id="currentYear">2026</span> Verdant Athletic Club. All rights reserved.</span>
-        <span class="mono-text small">CS-181L Semester Project &bull; Air University Islamabad</span>
+      <div class="colophon">
+        <span>© <span id="currentYear">2026</span> Verdant Athletic Club</span>
+        <span>CS-181L Semester Project · Air University Islamabad</span>
       </div>
     </div>
   </footer>
-
-  <!-- Back-to-Top Floating Action Button -->
-  <button id="backToTop" type="button" aria-label="Scroll back to top" title="Back to top">
-    <i class="bi bi-arrow-up" aria-hidden="true"></i>
-  </button>
-
-  <!-- Bootstrap 5 JS Bundle & External Script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
 </body>
 </html>

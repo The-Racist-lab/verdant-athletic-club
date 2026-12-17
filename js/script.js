@@ -1,508 +1,438 @@
-/* ==========================================================================
-   VERDANT ATHLETIC CLUB — External JavaScript Engine
-   CS-181L Semester Project | Vanilla ES6 (Zero Console Errors Across All Pages)
-   ========================================================================== */
+/* Read the saved palette before the first paint. Storage may be disabled. */
+const root = document.documentElement;
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollTour = matchMedia("(min-height: 550px) and (prefers-reduced-motion: no-preference)");
+const query = new URLSearchParams(location.search);
+const byId = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const clamp = value => Math.min(1, Math.max(0, value));
+try {
+  if (localStorage.getItem("verdant-theme") === "dark") root.dataset.theme = "dark";
+} catch { /* Use the light theme for this visit. */ }
+root.classList.add("motion");
 
-document.addEventListener("DOMContentLoaded", function () {
-  initThemeToggle();
-  initDynamicGreetingAndYear();
-  initBackToTop();
-  initTrainerModal();
-  initProgramFilter();
-  initBmiCalculator();
-  initScheduleFilter();
-  initGalleryLightbox();
-  initContactForm();
+document.addEventListener("DOMContentLoaded", () => {
+  setupNavigation();
+  setupMotion();
+  setupPrograms();
+  setupTimetable();
+  setupDialogs();
+  setupCalculator();
+  setupInquiry();
 });
 
-/* --------------------------------------------------------------------------
-   1. DARK / LIGHT THEME TOGGLE (Persisted via localStorage)
-   -------------------------------------------------------------------------- */
-function initThemeToggle() {
-  const htmlEl = document.documentElement;
-  const toggleBtn = document.getElementById("themeToggle");
-  const storageKey = "verdant-theme";
-
-  const savedTheme = localStorage.getItem(storageKey);
-  if (savedTheme === "light" || savedTheme === "dark") {
-    htmlEl.setAttribute("data-theme", savedTheme);
+function setupNavigation() {
+  const theme = byId("themeToggle");
+  function labelTheme() {
+    const name = root.dataset.theme === "dark" ? "light" : "dark";
+    theme.title = "Switch to " + name + " theme";
+    theme.setAttribute("aria-label", theme.title);
   }
+  labelTheme();
+  theme.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    labelTheme();
+    try {
+      localStorage.setItem("verdant-theme", root.dataset.theme);
+    } catch { /* A private window can still switch themes. */ }
+  });
 
-  function updateToggleIcon() {
-    if (!toggleBtn) return;
-    const isLight = htmlEl.getAttribute("data-theme") === "light";
-    toggleBtn.innerHTML = isLight
-      ? '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>'
-      : '<i class="bi bi-sun-fill" aria-hidden="true"></i>';
-    toggleBtn.setAttribute(
-      "aria-label",
-      isLight ? "Switch to dark theme" : "Switch to light theme"
-    );
-    toggleBtn.setAttribute(
-      "title",
-      isLight ? "Switch to Dark Mode" : "Switch to Light Mode"
-    );
+  const menu = byId("primaryNavMenu");
+  const toggle = byId("menuToggle");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
   }
-
-  updateToggleIcon();
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      const currentTheme = htmlEl.getAttribute("data-theme");
-      const nextTheme = currentTheme === "light" ? "dark" : "light";
-      htmlEl.setAttribute("data-theme", nextTheme);
-      localStorage.setItem(storageKey, nextTheme);
-      updateToggleIcon();
-    });
-  }
-}
-
-/* --------------------------------------------------------------------------
-   2. TIME-OF-DAY GREETING (Home) & CURRENT FOOTER YEAR (All Pages)
-   -------------------------------------------------------------------------- */
-function initDynamicGreetingAndYear() {
-  const yearEl = document.getElementById("currentYear");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
-
-  const greetingEl = document.getElementById("timeGreeting");
-  if (greetingEl) {
-    const hour = new Date().getHours();
-    let greetingText = "Good evening — Evening sessions open until 23:00";
-
-    if (hour >= 5 && hour < 12) {
-      greetingText = "Good morning — Early performance floor is open";
-    } else if (hour >= 12 && hour < 17) {
-      greetingText = "Good afternoon — Midday mobility & strength in session";
-    }
-
-    greetingEl.textContent = greetingText;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   3. BACK-TO-TOP FLOATING BUTTON
-   -------------------------------------------------------------------------- */
-function initBackToTop() {
-  const backBtn = document.getElementById("backToTop");
-  if (!backBtn) return;
-
-  window.addEventListener("scroll", function () {
-    if (window.scrollY > 300) {
-      backBtn.classList.add("is-visible");
-    } else {
-      backBtn.classList.remove("is-visible");
+  toggle.addEventListener("click", () => {
+    const opening = !menu.classList.contains("open");
+    setMenu(opening);
+    if (opening) menu.querySelector("a").focus({preventScroll:true});
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
     }
   });
-
-  backBtn.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  document.addEventListener("click", event => {
+    if (!toggle.contains(event.target)) setMenu(false);
   });
+  document.addEventListener("focusin", event => {
+    if (!event.target.closest(".main-nav")) setMenu(false);
+  });
+  matchMedia("(max-width: 950px)").addEventListener("change", () => setMenu(false));
+  byId("backToTop").addEventListener("click", () => {
+    window.scrollTo({top:0});
+    document.querySelector(".main-nav .brand").focus({preventScroll:true});
+  });
+
+  const now = new Date();
+  byId("currentYear").textContent = now.getFullYear();
+  const hour = Number(now.toLocaleString("en-GB", {
+    timeZone: "Asia/Karachi", hour: "2-digit", hourCycle: "h23"
+  }));
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  byId("timeGreeting").textContent = greeting + ", Islamabad.";
 }
 
-/* --------------------------------------------------------------------------
-   4. TRAINER PROFILE MODAL POPULATOR (about.html)
-   -------------------------------------------------------------------------- */
-function initTrainerModal() {
-  const trainerButtons = document.querySelectorAll(".trainer-profile-btn");
-  const modalEl = document.getElementById("trainerModal");
-  if (!trainerButtons.length || !modalEl) return;
-
-  const modalName = document.getElementById("trainerModalName");
-  const modalRole = document.getElementById("trainerModalRole");
-  const modalImg = document.getElementById("trainerModalImg");
-  const modalCert = document.getElementById("trainerModalCert");
-  const modalHours = document.getElementById("trainerModalHours");
-  const modalBio = document.getElementById("trainerModalBio");
-
-  trainerButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (modalName) modalName.textContent = btn.dataset.name || "";
-      if (modalRole) modalRole.textContent = btn.dataset.role || "";
-      if (modalImg) {
-        modalImg.src = btn.dataset.img || "";
-        modalImg.alt = (btn.dataset.name || "Coach") + " portrait";
-      }
-      if (modalCert) modalCert.textContent = btn.dataset.cert || "";
-      if (modalHours) modalHours.textContent = btn.dataset.hours || "";
-      if (modalBio) modalBio.textContent = btn.dataset.bio || "";
+/* Map the three rooms to a single scroll region. Arrows move to the
+   corresponding point so the next scroll continues from the selected room. */
+function createTour() {
+  const tour = byId("club");
+  if (!tour) return null;
+  const stage = tour.querySelector(".tour-stage");
+  const rooms = all(".room");
+  const header = document.querySelector(".site-header");
+  const play = byId("tourPlay");
+  let timer = null;
+  let current = 0;
+  function select(index) {
+    if (current === index) return;
+    current = index;
+    rooms.forEach((room, i) => {
+      room.classList.toggle("current", i === current);
+      room.setAttribute("aria-hidden", i !== current);
     });
-  });
-}
+    byId("roomIndex").textContent = String(current + 1).padStart(2, "0");
+    byId("tourStatus").textContent = rooms[current].querySelector("h2").textContent;
+  }
 
-/* --------------------------------------------------------------------------
-   5. PROGRAM CATEGORY FILTER (services.html)
-   -------------------------------------------------------------------------- */
-function initProgramFilter() {
-  const filterButtons = document.querySelectorAll(".program-filter-btn");
-  const programItems = document.querySelectorAll(".program-item");
-  const countLabel = document.getElementById("programCount");
-
-  if (!filterButtons.length || !programItems.length) return;
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const selectedCategory = button.dataset.filter;
-
-      filterButtons.forEach(function (btn) {
-        btn.classList.remove("active");
-      });
-      button.classList.add("active");
-
-      let visibleCount = 0;
-      programItems.forEach(function (item) {
-        const itemCategory = item.dataset.category;
-        if (selectedCategory === "all" || itemCategory === selectedCategory) {
-          item.classList.remove("d-none");
-          visibleCount += 1;
-        } else {
-          item.classList.add("d-none");
-        }
-      });
-
-      if (countLabel) {
-        countLabel.textContent =
-          "Showing " + visibleCount + " of " + programItems.length + " programs";
-      }
-    });
-  });
-}
-
-/* --------------------------------------------------------------------------
-   6. INTERACTIVE BMI & TRAINING ZONE CALCULATOR (services.html)
-   -------------------------------------------------------------------------- */
-function initBmiCalculator() {
-  const bmiForm = document.getElementById("bmiForm");
-  if (!bmiForm) return;
-
-  const heightInput = document.getElementById("bmiHeight");
-  const weightInput = document.getElementById("bmiWeight");
-  const errorBox = document.getElementById("bmiError");
-  const resultBox = document.getElementById("bmiResultBox");
-  const scoreEl = document.getElementById("bmiScore");
-  const categoryEl = document.getElementById("bmiCategory");
-  const recommendationEl = document.getElementById("bmiRecommendation");
-  const meterFill = document.getElementById("bmiMeterFill");
-
-  bmiForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const heightCm = parseFloat(heightInput.value);
-    const weightKg = parseFloat(weightInput.value);
-
-    if (
-      isNaN(heightCm) ||
-      isNaN(weightKg) ||
-      heightCm < 100 ||
-      heightCm > 250 ||
-      weightKg < 30 ||
-      weightKg > 250
-    ) {
-      if (errorBox) {
-        errorBox.textContent =
-          "Please enter a valid height (100–250 cm) and weight (30–250 kg).";
-        errorBox.classList.remove("d-none");
-      }
-      if (resultBox) resultBox.classList.add("d-none");
+  function step(delta) {
+    const next = (current + delta + rooms.length) % rooms.length;
+    if (scrollTour.matches) {
+      const start = scrollY + tour.getBoundingClientRect().top - header.offsetHeight;
+      const duration = tour.offsetHeight - stage.offsetHeight;
+      window.scrollTo({top:start + duration * (next + .5) / rooms.length, behavior:"instant"});
+    }
+    select(next);
+  }
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    play.classList.remove("playing");
+    play.setAttribute("aria-label", "Play tour");
+  }
+  function advance() {
+    if (current === rooms.length - 1) {
+      stop();
       return;
     }
-
-    if (errorBox) errorBox.classList.add("d-none");
-
-    const heightM = heightCm / 100;
-    const bmiValue = weightKg / (heightM * heightM);
-    const bmiRounded = bmiValue.toFixed(1);
-
-    let category = "";
-    let recommendation = "";
-    let fillPercent = 50;
-
-    if (bmiValue < 18.5) {
-      category = "Lean / Underweight Zone";
-      recommendation =
-        "Recommended track: Strength Architecture + Athletic Nutrition Lab to build lean muscular capacity.";
-      fillPercent = 20;
-    } else if (bmiValue < 25) {
-      category = "Optimal Athletic Zone";
-      recommendation =
-        "Recommended track: Performance Tier — combine Strength Architecture with Metabolic HIIT and Contrast Recovery.";
-      fillPercent = 52;
-    } else if (bmiValue < 30) {
-      category = "Power / Conditioning Focus";
-      recommendation =
-        "Recommended track: Metabolic HIIT + Mobility & Flow 3x weekly paired with coached body recomposition.";
-      fillPercent = 76;
-    } else {
-      category = "Guided Conditioning Foundation";
-      recommendation =
-        "Recommended track: 1-on-1 Performance Coaching + Low-Impact Mobility & Metabolic Conditioning.";
-      fillPercent = 94;
-    }
-
-    if (scoreEl) scoreEl.textContent = bmiRounded;
-    if (categoryEl) categoryEl.textContent = category;
-    if (recommendationEl) recommendationEl.textContent = recommendation;
-    if (meterFill) meterFill.style.width = fillPercent + "%";
-    if (resultBox) resultBox.classList.remove("d-none");
+    step(1);
+    timer = setTimeout(advance, 3600);
+  }
+  function start() {
+    stop();
+    if (current === rooms.length - 1) step(1);
+    play.classList.add("playing");
+    play.setAttribute("aria-label", "Pause tour");
+    timer = setTimeout(advance, 3800);
+  }
+  function manual(delta) {
+    stop();
+    step(delta);
+  }
+  document.querySelector(".play-link").addEventListener("click", start);
+  play.addEventListener("click", () => timer ? stop() : start());
+  tour.querySelector(".prev").addEventListener("click", () => manual(-1));
+  tour.querySelector(".next").addEventListener("click", () => manual(1));
+  tour.querySelectorAll("a").forEach(link => link.addEventListener("click", stop));
+  // Give control back as soon as the visitor starts navigating.
+  for (const event of ["wheel", "touchmove", "pointerdown", "keydown"]) {
+    window.addEventListener(event, e => {
+      if (timer && !play.contains(e.target)) stop();
+    }, {passive:true});
+  }
+  document.addEventListener("visibilitychange", stop);
+  tour.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") manual(-1);
+    if (event.key === "ArrowRight") manual(1);
   });
+  return function updateTour() {
+    if (!scrollTour.matches) {
+      tour.removeAttribute("style");
+      return;
+    }
+    const bounds = tour.getBoundingClientRect();
+    const height = stage.offsetHeight;
+    const top = bounds.top - header.offsetHeight;
+    if (top > height * 1.1 || bounds.bottom < 0) return;
+    const entrance = clamp(top / height);
+    const progress = clamp(-top / (bounds.height - height));
+    tour.style.setProperty("--inset", (entrance ** 1.7 * 13) + "%");
+    tour.style.setProperty("--curve", (entrance * 42) + "px");
+    tour.style.setProperty("--zoom", 1 + .055 * progress);
+    select(Math.min(rooms.length - 1, Math.floor(progress * rooms.length)));
+  };
 }
 
-/* --------------------------------------------------------------------------
-   7. WEEKLY CLASS SCHEDULE FILTER (schedule.html)
-   -------------------------------------------------------------------------- */
-function initScheduleFilter() {
-  const dayButtons = document.querySelectorAll(".day-filter-btn");
-  const intensitySelect = document.getElementById("intensityFilter");
-  const rows = document.querySelectorAll(".schedule-row");
-  const emptyRow = document.getElementById("scheduleEmptyRow");
-  const matchCountEl = document.getElementById("scheduleMatchCount");
+function setupMotion() {
+  const hero = byId("homeHero");
+  const photo = document.querySelector(".wide-photo");
+  const meter = document.querySelector(".scroll-meter");
+  const updateTour = createTour();
 
-  if (!rows.length) return;
-
-  let activeDay = "all";
-
-  function applyScheduleFilters() {
-    const selectedIntensity = intensitySelect ? intensitySelect.value : "all";
-    let visibleCount = 0;
-
-    rows.forEach(function (row) {
-      const rowDay = row.dataset.day;
-      const rowIntensity = row.dataset.intensity;
-
-      const dayMatches = activeDay === "all" || rowDay === activeDay;
-      const intensityMatches =
-        selectedIntensity === "all" || rowIntensity === selectedIntensity;
-
-      if (dayMatches && intensityMatches) {
-        row.classList.remove("d-none");
-        visibleCount += 1;
-      } else {
-        row.classList.add("d-none");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("entered");
+        entry.target.classList.remove("waiting");
+        observer.unobserve(entry.target);
       }
+    }, {rootMargin:"0px 0px -4% 0px"});
+    all("[data-reveal]").forEach(element => {
+      if (element.getBoundingClientRect().top < innerHeight) return;
+      element.classList.add("waiting");
+      observer.observe(element);
     });
-
-    if (emptyRow) {
-      if (visibleCount === 0) {
-        emptyRow.classList.remove("d-none");
-      } else {
-        emptyRow.classList.add("d-none");
-      }
-    }
-
-    if (matchCountEl) {
-      matchCountEl.textContent = visibleCount + " sessions matched";
-    }
   }
 
-  dayButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeDay = btn.dataset.day || "all";
-      dayButtons.forEach(function (b) {
-        b.classList.remove("active");
-      });
-      btn.classList.add("active");
-      applyScheduleFilters();
-    });
-  });
-
-  if (intensitySelect) {
-    intensitySelect.addEventListener("change", applyScheduleFilters);
+  let queued = false;
+  let mx = 0, my = 0, x = 0, y = 0;
+  function schedule() {
+    if (!queued) requestAnimationFrame(render);
+    queued = true;
   }
+  function render() {
+    queued = false;
+    const progress = clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight));
+    meter.style.setProperty("--read", progress);
+    if (updateTour) updateTour();
+    if (motionPreference.matches) {
+      hero?.removeAttribute("style");
+      photo?.removeAttribute("style");
+      return;
+    }
+    if (hero && scrollY <= hero.offsetHeight + 120) {
+      const travel = clamp(scrollY / hero.offsetHeight);
+      hero.style.setProperty("--drift", (travel * 120) + "px");
+      hero.style.setProperty("--turn", (travel * 48) + "deg");
+      hero.style.setProperty("--spin", (travel * 175 - 58) + "deg");
+      x += (mx - x) * .12;
+      y += (my - y) * .12;
+      hero.style.setProperty("--mx", x.toFixed(2) + "px");
+      hero.style.setProperty("--my", y.toFixed(2) + "px");
+      if (Math.abs(mx - x) + Math.abs(my - y) > .08) schedule();
+    }
+    if (photo) {
+      const amount = clamp((innerHeight - photo.getBoundingClientRect().top) / (innerHeight + photo.offsetHeight));
+      photo.style.setProperty("--offset", (amount * 8 - 4) + "%");
+    }
+  }
+  if (hero) {
+    hero.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || innerWidth <= 767 || motionPreference.matches) return;
+      mx = (event.clientX / innerWidth - .5) * 23;
+      my = (event.clientY / innerHeight - .5) * 14;
+      schedule();
+    });
+    hero.addEventListener("pointerleave", () => { mx = my = 0; schedule(); });
+  }
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
+  motionPreference.addEventListener("change", schedule);
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
+  render();
 }
 
-/* --------------------------------------------------------------------------
-   8. CLUB SPACES IMAGE LIGHTBOX (schedule.html)
-   -------------------------------------------------------------------------- */
-function initGalleryLightbox() {
-  const tiles = document.querySelectorAll(".gallery-tile");
-  const modalImg = document.getElementById("lightboxImage");
-  const modalTitle = document.getElementById("lightboxTitle");
-  const modalZone = document.getElementById("lightboxZone");
-  const modalDesc = document.getElementById("lightboxDesc");
+function setFiltered(element, visible) {
+  element.hidden = !visible;
+  element.classList.toggle("refiltered", visible);
+}
 
-  if (!tiles.length || !modalImg) return;
+function setupPrograms() {
+  const filters = all(".program-filter-btn");
+  if (!filters.length) return;
+  const programs = all(".program-item");
+  function filter(category) {
+    filters.forEach(button => button.setAttribute("aria-pressed", button.dataset.filter === category));
+    let matches = 0;
+    for (const item of programs) {
+      const visible = category === "all" || category === item.dataset.category;
+      setFiltered(item, visible);
+      if (visible) matches++;
+    }
+    byId("programCount").textContent = matches + (matches === 1 ? " program" : " programs");
+  }
+  filters.forEach(button => button.addEventListener("click", () => filter(button.dataset.filter)));
+  const selected = query.get("category");
+  if (filters.some(button => button.dataset.filter === selected)) filter(selected);
+}
 
-  tiles.forEach(function (tile) {
-    tile.addEventListener("click", function () {
-      const imgSrc = tile.dataset.img || "";
-      const title = tile.dataset.title || "Verdant Space";
-      const zone = tile.dataset.zone || "";
-      const desc = tile.dataset.desc || "";
+function setupTimetable() {
+  const intensity = byId("intensityFilter");
+  if (!intensity) return;
+  const buttons = all(".day-filter-btn");
+  const rows = all(".schedule-row");
+  let day = "all";
+  function filter() {
+    let matches = 0;
+    for (const row of rows) {
+      const visible = (day === "all" || day === row.dataset.day) &&
+        (intensity.value === "all" || intensity.value === row.dataset.intensity);
+      setFiltered(row, visible);
+      if (visible) matches++;
+    }
+    byId("scheduleEmptyRow").hidden = matches !== 0;
+    byId("scheduleMatchCount").textContent = matches + (matches === 1 ? " session" : " sessions");
+  }
+  buttons.forEach(button => button.addEventListener("click", () => {
+    day = button.dataset.day;
+    buttons.forEach(item => item.setAttribute("aria-pressed", item === button));
+    filter();
+  }));
+  intensity.addEventListener("change", filter);
+  filter();
+}
 
-      modalImg.src = imgSrc;
-      modalImg.alt = title;
-      if (modalTitle) modalTitle.textContent = title;
-      if (modalZone) modalZone.textContent = zone;
-      if (modalDesc) modalDesc.textContent = desc;
+function setupDialogs() {
+  all("dialog").forEach(dialog => {
+    dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
   });
+
+  all(".trainer-profile-btn").forEach(button => button.addEventListener("click", () => {
+    const coach = button.dataset;
+    byId("trainerModalName").textContent = coach.name;
+    byId("trainerModalRole").textContent = coach.role;
+    byId("trainerModalCert").textContent = coach.cert;
+    byId("trainerModalHours").textContent = coach.hours;
+    byId("trainerModalBio").textContent = coach.bio;
+    byId("trainerModalImg").src = button.querySelector("img").src;
+    byId("trainerInquiry").href = "contact.html?interest=personal&coach=" + encodeURIComponent(coach.name);
+    byId("trainerModal").showModal();
+  }));
+
+  all(".gallery-tile").forEach(button => button.addEventListener("click", () => {
+    byId("lightboxImage").src = button.querySelector("img").src;
+    byId("lightboxTitle").textContent = button.querySelector(".gallery-title").textContent;
+    byId("lightboxZone").textContent = button.querySelector(".micro").textContent;
+    byId("lightboxDesc").textContent = button.dataset.desc;
+    byId("lightboxModal").showModal();
+  }));
 }
 
-/* --------------------------------------------------------------------------
-   9. CONTACT & TRIAL BOOKING FORM VALIDATION (contact.html)
-   -------------------------------------------------------------------------- */
-function initContactForm() {
-  const form = document.getElementById("contactForm");
+function setupCalculator() {
+  const form = byId("bmiForm");
   if (!form) return;
-
-  const fullNameInput = document.getElementById("fullName");
-  const emailInput = document.getElementById("email");
-  const phoneInput = document.getElementById("phone");
-  const subjectSelect = document.getElementById("subject");
-  const visitDateInput = document.getElementById("visitDate");
-  const messageInput = document.getElementById("message");
-  const charCountEl = document.getElementById("charCount");
-  const feedbackBox = document.getElementById("formFeedback");
-
-  // Live Character Counter for Message
-  if (messageInput && charCountEl) {
-    messageInput.addEventListener("input", function () {
-      const length = messageInput.value.trim().length;
-      charCountEl.textContent = length + " / 300 characters (min 10)";
-      if (length >= 10) {
-        charCountEl.classList.add("counter-ok");
-      } else {
-        charCountEl.classList.remove("counter-ok");
-      }
-    });
-  }
-
-  function setFieldState(inputEl, isValid, errorId, message) {
-    const errorEl = document.getElementById(errorId);
-    if (isValid) {
-      inputEl.classList.remove("is-invalid");
-      inputEl.classList.add("is-valid");
-      if (errorEl) errorEl.textContent = "";
-    } else {
-      inputEl.classList.remove("is-valid");
-      inputEl.classList.add("is-invalid");
-      if (errorEl) errorEl.textContent = message;
-    }
-  }
-
-  form.addEventListener("submit", function (event) {
+  const error = byId("bmiError");
+  const result = byId("bmiResultBox");
+  form.addEventListener("input", () => {
+    result.hidden = true;
+    error.textContent = "";
+  });
+  form.addEventListener("submit", event => {
     event.preventDefault();
-
-    const nameVal = fullNameInput.value.trim();
-    const emailVal = emailInput.value.trim();
-    const phoneVal = phoneInput.value.trim();
-    const subjectVal = subjectSelect.value;
-    const messageVal = messageInput.value.trim();
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    const phoneRegex = /^[+]?[0-9\s-]{7,18}$/;
-
-    let isFormValid = true;
-
-    if (nameVal.length < 2) {
-      setFieldState(
-        fullNameInput,
-        false,
-        "fullNameError",
-        "Please enter your full name (at least 2 characters)."
-      );
-      isFormValid = false;
-    } else {
-      setFieldState(fullNameInput, true, "fullNameError", "");
-    }
-
-    if (!emailRegex.test(emailVal)) {
-      setFieldState(
-        emailInput,
-        false,
-        "emailError",
-        "Please enter a valid email address (e.g., name@example.com)."
-      );
-      isFormValid = false;
-    } else {
-      setFieldState(emailInput, true, "emailError", "");
-    }
-
-    if (!phoneRegex.test(phoneVal)) {
-      setFieldState(
-        phoneInput,
-        false,
-        "phoneError",
-        "Please enter a valid phone number (7–18 digits)."
-      );
-      isFormValid = false;
-    } else {
-      setFieldState(phoneInput, true, "phoneError", "");
-    }
-
-    if (subjectVal === "") {
-      setFieldState(
-        subjectSelect,
-        false,
-        "subjectError",
-        "Please select an inquiry or program interest."
-      );
-      isFormValid = false;
-    } else {
-      setFieldState(subjectSelect, true, "subjectError", "");
-    }
-
-    if (messageVal.length < 10) {
-      setFieldState(
-        messageInput,
-        false,
-        "messageError",
-        "Your message must be at least 10 characters long."
-      );
-      isFormValid = false;
-    } else {
-      setFieldState(messageInput, true, "messageError", "");
-    }
-
-    if (!isFormValid) {
-      if (feedbackBox) {
-        feedbackBox.className = "alert alert-verdant-error mt-3";
-        feedbackBox.innerHTML =
-          '<i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>' +
-          "<strong>Please review the highlighted fields</strong> before submitting your request.";
-        feedbackBox.classList.remove("d-none");
-      }
+    if (!form.checkValidity()) {
+      error.textContent = "Enter a height of 100–250 cm and a weight of 30–250 kg.";
+      form.querySelector(":invalid").focus();
       return;
     }
-
-    const chosenDate =
-      visitDateInput && visitDateInput.value
-        ? " for " + visitDateInput.value
-        : "";
-
-    if (feedbackBox) {
-      feedbackBox.className = "alert alert-verdant-success mt-3";
-      feedbackBox.innerHTML =
-        '<i class="bi bi-check-circle-fill me-2 text-accent"></i>' +
-        "<strong>Thank you, " +
-        escapeHtml(nameVal) +
-        "!</strong> Your request regarding <em>" +
-        escapeHtml(subjectVal) +
-        "</em>" +
-        escapeHtml(chosenDate) +
-        " has been received. Our concierge team will reach out shortly.";
-      feedbackBox.classList.remove("d-none");
-    }
-
-    form.reset();
-    [fullNameInput, emailInput, phoneInput, subjectSelect, messageInput].forEach(
-      function (el) {
-        el.classList.remove("is-valid", "is-invalid");
-      }
-    );
-    if (charCountEl) {
-      charCountEl.textContent = "0 / 300 characters (min 10)";
-      charCountEl.classList.remove("counter-ok");
-    }
+    const meters = byId("bmiHeight").valueAsNumber / 100;
+    const kilograms = byId("bmiWeight").valueAsNumber;
+    byId("bmiScore").textContent = (kilograms / (meters * meters)).toFixed(1);
+    // Match programs to stated interests independently of the BMI number.
+    const goal = byId("trainingGoal").value;
+    const program = {strength:"strength training",hiit:"metabolic HIIT",mobility:"mobility and flow",personal:"personal coaching"}[goal];
+    byId("bmiRecommendation").textContent = program
+      ? "Based on your training goal, explore " + program + "."
+      : "A coach can help you choose a program based on your goals.";
+    byId("trainingLink").href = program ? "contact.html?interest=" + goal : "about.html#coaches";
+    byId("trainingLink").textContent = program ? "Ask about this program" : "Meet a coach";
+    result.hidden = false;
   });
 }
 
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+/* Client-only semester project. Do not transmit form data or claim a
+   reservation until a real booking service is connected. */
+function setupInquiry() {
+  const form = byId("contactForm");
+  if (!form) return;
+  const subject = byId("subject");
+  const session = byId("session");
+  const note = byId("message");
+  const visit = byId("visitDate");
+  const feedback = byId("formFeedback");
+  const interest = query.get("interest");
+
+  if ([...subject.options].some(option => option.value === interest)) subject.value = interest;
+  if (subject.value === "class" && [...session.options].some(option => option.value === query.get("session"))) {
+    session.value = query.get("session");
+  }
+  const coach = query.get("coach");
+  if (subject.value === "personal" && coach && /^[a-z ]{2,50}$/i.test(coach)) {
+    note.value = "I’d like to book a session with " + coach + ".";
+  }
+  function showInterest() {
+    byId("sessionField").hidden = subject.value !== "class";
+    byId("contactTitle").textContent = {
+      trial:"Book a free trial", class:"Request a class", personal:"Personal coaching",
+      essential:"Essential membership", performance:"Performance membership", founders:"Founders membership"
+    }[subject.value] || "Get in touch";
+  }
+  function count() {
+    byId("charCount").textContent = note.value.length + " / 300";
+  }
+  function today() {
+    return new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Karachi"}).format(new Date());
+  }
+  visit.min = today();
+  showInterest();
+  count();
+  subject.addEventListener("change", showInterest);
+  form.addEventListener("input", event => {
+    feedback.hidden = true;
+    event.target.removeAttribute("aria-invalid");
+    const error = byId(event.target.id + "Error");
+    if (error) error.textContent = "";
+    count();
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    visit.min = today();
+    const phone = byId("phone").value.trim();
+    const checks = {
+      fullName: [byId("fullName").value.trim().length >= 2, "Enter your full name."],
+      email: [byId("email").validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(byId("email").value), "Enter a valid email address."],
+      phone: [/^\+?[\d ()-]+$/.test(phone) && /^\d{7,18}$/.test(phone.replace(/\D/g, "")), "Enter a phone number with 7–18 digits."],
+      visitDate: [visit.validity.valid, "Select today or a future date."],
+      subject: [!!subject.value, "Choose a topic."],
+      message: [note.value.trim().length >= 10 && note.value.length <= 300, "Use 10–300 characters."]
+    };
+    for (const [id, [valid, error]] of Object.entries(checks)) {
+      byId(id).setAttribute("aria-invalid", !valid);
+      byId(id + "Error").textContent = valid ? "" : error;
+    }
+    const invalid = form.querySelector('[aria-invalid="true"]');
+    if (invalid) {
+      feedback.hidden = true;
+      invalid.focus();
+      return;
+    }
+    const choice = subject.value === "class" ? session.selectedOptions[0] : subject.selectedOptions[0];
+    const lines = [
+      "Request preview · " + choice.textContent,
+      byId("fullName").value.trim() + " · " + byId("email").value + " · " + phone,
+      visit.value && "Preferred visit on " + visit.value,
+      note.value.trim(),
+      "Demo only. No request was sent or reservation made."
+    ];
+    feedback.textContent = lines.filter(Boolean).join("\n\n");
+    feedback.hidden = false;
+    feedback.focus();
+  });
+
+  byId("showMap").addEventListener("click", event => {
+    const map = document.querySelector(".map iframe");
+    map.src = map.dataset.src;
+    map.hidden = false;
+    event.currentTarget.hidden = true;
+    map.focus();
+  });
 }
