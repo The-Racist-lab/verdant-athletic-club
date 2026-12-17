@@ -18,49 +18,41 @@
 
 ---
 
-## Website Idea & Overview
+## Website overview
 
-**Client Choice (#5 — Gym / Fitness Club):** **Verdant Athletic Club** is an original, modern luxury athletic and performance sanctuary located in Sector F-7/2, Islamabad (fictional details). The site pairs an **Obsidian Dark + Living Emerald** palette (with an optional Light Mode toggle) with architectural typography (`Outfit`, `Plus Jakarta Sans`, `JetBrains Mono`) and bespoke dark-editorial club photography.
+Verdant Athletic Club is a fictional gym in Sector F-7/2, Islamabad. The design uses warm white, charcoal and vermilion with original condensed lettering. Light mode is the default. The moon and sun control switches themes and remembers the choice when browser storage is available.
 
-### Pages Included (5 Pages — 4 Required + 1 Bonus)
-1. **`index.html` (Home):** Editorial hero section, time-of-day greeting badge, Bootstrap 5 Carousel of club zones, 3 featured training pillars, diagnostic tool teasers, and trial CTA banner.
-2. **`about.html` (About):** Club story & architectural overview, Mission & Vision cards, Core Values list, and 4 coaching specialists with an interactive Bootstrap Modal profile viewer.
-3. **`services.html` (Programs & Plans):** 6 training & recovery programs with live category filter buttons, Membership Tiers comparison table (`<table>`), and an interactive **BMI & Training Zone Calculator**.
-4. **`schedule.html` (Bonus 5th Page — Schedule, Spaces & FAQ):** Filterable weekly class timetable (by day & intensity), 6-tile club gallery with Bootstrap Lightbox Modal, and 5-item Bootstrap Accordion FAQ.
-5. **`contact.html` (Contact & Trial Booking):** 6-field trial & inquiry form with live character counter and inline JavaScript validation (`event.preventDefault()`), club address/hours, and an embedded Google Map iframe.
+## Run locally
 
----
+Open `index.html` in a modern browser. Keep the HTML files and asset folders together. No build step, package installation or server is required. All styling, images, fonts and interactive code are local. Google Maps only loads when requested.
 
-## Folder Structure
+## Pages
 
-```text
-VerdantAthletic/
-├── index.html          # Home page
-├── about.html          # About & coaches page
-├── services.html       # Programs, pricing table & BMI calculator
-├── schedule.html       # Bonus 5th page: class timetable, gallery & FAQ
-├── contact.html        # Validated contact/trial form & Google Map
-├── README.md           # Project documentation
-├── css/
-│   └── style.css       # Single external stylesheet (Dark/Light tokens, animations, media queries)
-├── js/
-│   └── script.js       # Single external JS file (9 modular interactive features)
-└── images/             # 14 web-optimized local JPEG images (<180 KB each)
-```
+| Page | Features |
+| --- | --- |
+| `index.html` | Layered runner artwork, three-room scroll tour, guided playback with manual controls, featured programs and trial links |
+| `about.html` | Club history, training principles and four coach profiles with session inquiries |
+| `services.html` | Six filterable programs, three monthly plans, BMI calculator and optional goal-based program suggestions |
+| `schedule.html` | Weekly timetable with day and intensity filters, session inquiries, six gallery images and FAQs |
+| `contact.html` | Trial, plan, class and coaching requests with local validation, a request preview, opening hours and area map |
 
----
+The tour follows scrolling on taller screens. Use the arrows to browse manually or select **Tour the club** to start playback. Visitors can pause or skip the tour. The layout respects reduced-motion preferences and switches to manual navigation on short screens.
 
-## How to Open the Website
+## Demo limitations
 
-1. Download or extract the project folder (`VerdantAthletic/`).
-2. Double-click **`index.html`** to open it directly in any modern browser (Chrome, Edge, Firefox, Safari).
-3. No build step or local server is required — all pages, CSS, JavaScript, and local images load immediately. *(An internet connection loads Bootstrap 5, Bootstrap Icons, Google Fonts, and the embedded Google Map.)*
+The contact form validates and previews an inquiry locally. It does not send messages, reserve classes, create accounts or collect payment. All club details and prices are project examples. Plan and class links pass selections to the form. Personal contact details stay out of the URL.
 
----
+## Files
+
+- `css/style.css` contains the shared typography, layout, light and dark colors, animations and responsive breakpoints.
+- `css/vendor/` contains the local Bootstrap 5 grid stylesheet and MIT license.
+- `js/script.js` contains the navigation, tour, filter, calculator, dialog and form logic. The profiles and gallery use native dialogs. FAQs use expandable HTML details.
+- `fonts/verdant-display.woff` contains the custom all-caps display face.
+- `images/` contains the club photos, two transparent WebP artwork layers and the SVG club mark.
 
 ## Publishing on GitHub & GitHub Pages (Bonus)
 
 1. Create a public GitHub repository (e.g., `verdant-athletic-club`).
 2. Ensure every group member pushes **at least 5 meaningful commits** to the repository.
-3. Enable **GitHub Pages** under **Settings → Pages → Deploy from a branch (`main` / root)**.
+3. Enable **GitHub Pages** under **Settings → Pages → Deploy from a branch** (`main` / root).
 4. Add your live GitHub repository URL and GitHub Pages URL to the cover page of your submitted PDF report.
